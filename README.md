@@ -65,7 +65,7 @@ the previous logged close. It writes:
 - `docs/data/forward_test_roth.json`: the latest signal and forward-test stats
 
 Rules: risk-on when SPY and QQQ both close above their 150-day SMA. TQQQ
-weight = min(100%, 25% / (3 x QQQ 20-day realised vol)), only rebalanced
+weight = min(70%, 20% / (3 x QQQ 20-day realised vol)), only rebalanced
 when the target moves by more than 15 points. The rest goes to IEF (if
 IEF > its 200d SMA, else SGOV), with half of it in GLD when GLD > its 200d
 SMA. The settings were chosen by walk-forward testing on 1971-2026 data and

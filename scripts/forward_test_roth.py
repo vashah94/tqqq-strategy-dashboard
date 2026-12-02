@@ -11,7 +11,7 @@ Run after the close each trading day. It:
 
 Rules (signal at today's close, trade at the next session):
   - Risk-on when SPY and QQQ both close above their N-day SMA (x (1+buffer)); risk-off when either is below.
-  - Risk-on weight in TQQQ = min(1, vol_target / (leverage * QQQ 20-day realised vol)).
+  - Risk-on weight in TQQQ = min(max_weight, vol_target / (leverage * QQQ 20-day realised vol)).
     Only rebalance when the target moves more than rebalance_tolerance, or on a risk-on/off flip.
   - The rest: IEF if IEF > 200d SMA, else SGOV; if GLD > 200d SMA, half of the rest goes to GLD.
 
@@ -51,7 +51,7 @@ def signal(c: pd.DataFrame) -> dict:
     on = spy.iloc[-1] > sma_s * (1 + buf) and qqq.iloc[-1] > sma_q * (1 + buf)
     off = spy.iloc[-1] < sma_s * (1 - buf) or qqq.iloc[-1] < sma_q * (1 - buf)
     vol = qqq.pct_change().iloc[-CFG["vol_lookback_days"]:].std() * np.sqrt(252) * CFG["leverage"]
-    target = min(1.0, CFG["vol_target"] / vol)
+    target = min(CFG.get("max_weight", 1.0), CFG["vol_target"] / vol)
     m = CFG["defense_trend_sma_days"]
     bond_up = c[BOND].iloc[-1] > c[BOND].rolling(m).mean().iloc[-1]
     gold_up = c[GOLD].iloc[-1] > c[GOLD].rolling(m).mean().iloc[-1]
