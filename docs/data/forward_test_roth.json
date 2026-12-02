@@ -1,0 +1,50 @@
+{
+  "as_of_date": "2026-12-02",
+  "config": {
+    "name": "Roth/HSA trend + volatility-target strategy",
+    "effective_from": "2026-12-02",
+    "selected_by": "walk-forward: settings re-picked each January using only past data (Calmar, neighbour-median scoring)",
+    "trend_sma_days": 150,
+    "trend_buffer": 0.0,
+    "leveraged_ticker": "TQQQ",
+    "leverage": 3,
+    "vol_target": 0.25,
+    "vol_lookback_days": 20,
+    "rebalance_tolerance": 0.15,
+    "bond_ticker": "IEF",
+    "cash_ticker": "SGOV",
+    "gold_ticker": "GLD",
+    "defense_trend_sma_days": 200,
+    "gold_share_of_defense": 0.5
+  },
+  "signal": {
+    "on": false,
+    "off": true,
+    "target": 0.1731333728745314,
+    "bond_up": false,
+    "gold_up": false,
+    "spy": 740.7000122070312,
+    "qqq": 668.8699951171875,
+    "spy_sma": 750.9870515950521,
+    "qqq_sma": 708.8680969238281,
+    "vol": 1.4439734861584042
+  },
+  "risk_on": false,
+  "weights": {
+    "TQQQ": 0.0,
+    "IEF": 0.0,
+    "SGOV": 1.0,
+    "GLD": 0.0
+  },
+  "changed": true,
+  "forward_test": {
+    "start": "2026-11-25",
+    "days": 2,
+    "return": 0.08587766244644124,
+    "spy_return": 0.03348681399640774,
+    "qqq_return": 0.05511650000014434,
+    "max_drawdown": 0.0,
+    "spy_max_drawdown": 0.0,
+    "qqq_max_drawdown": 0.0
+  }
+}

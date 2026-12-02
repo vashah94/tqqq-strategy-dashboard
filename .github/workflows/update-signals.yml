@@ -34,6 +34,10 @@ jobs:
       - name: Generate dashboard data
         run: python scripts/generate_dashboard_data.py
 
+      - name: Roth/HSA strategy forward test (paper)
+        # Logs today's signal and paper NAV; the 19:30 UTC row is provisional and is replaced by the after-close run.
+        run: python scripts/forward_test_roth.py
+
       - name: Email on signal change
         # Sends only when a strategy's state actually changes; silent otherwise.
         env:
@@ -48,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/signals.json
+          git add docs/data/signals.json docs/data/forward_test_roth.csv docs/data/forward_test_roth.json
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
