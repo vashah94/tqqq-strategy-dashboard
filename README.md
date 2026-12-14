@@ -52,6 +52,25 @@ otherwise returning visitors may keep running the old cached JS/CSS after
 a deploy. `docs/data/signals.json` doesn't need this — the page always
 fetches it with `cache: "no-store"`.
 
+## Roth/HSA strategy forward test
+
+`scripts/forward_test_roth.py` paper-trades a third strategy (rules and
+settings in `config/roth_strategy.json`) so it can be checked on live data
+before any real money follows it. Each workflow run computes the signal at
+the close and marks a paper portfolio to market with the weights decided at
+the previous logged close. It writes:
+
+- `docs/data/forward_test_roth.csv`: one row per trading day (signal,
+  weights, paper NAV, SPY and QQQ NAVs for comparison)
+- `docs/data/forward_test_roth.json`: the latest signal and forward-test stats
+
+Rules: risk-on when SPY and QQQ both close above their 150-day SMA. TQQQ
+weight = min(70%, 20% / (3 x QQQ 20-day realised vol)), only rebalanced
+when the target moves by more than 15 points. The rest goes to IEF (if
+IEF > its 200d SMA, else SGOV), with half of it in GLD when GLD > its 200d
+SMA. The settings were chosen by walk-forward testing on 1971-2026 data and
+are re-picked each January.
+
 ## Running it locally
 
 ```bash
